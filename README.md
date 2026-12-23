@@ -43,6 +43,11 @@ docker pull ghcr.io/chinanewsky/webfilemanager:linux-amd64-v8.1.1
 ## 二、快速开始
 
 ### 2.1 Docker 部署（推荐）
+**一行命令下载docker-compose.yml并启动**
+```
+mkdir wfm-personnal && cd wfm-personnal && curl -O https://raw.githubusercontent.com/chinanewsky/wfm-personnal/main/docker-compose.yml && docker compose up -d
+```
+
 
 **一行命令启动：**
 
@@ -71,25 +76,18 @@ services:
     image: ghcr.io/chinanewsky/webfilemanager:linux-amd64-v8.1.1
     container_name: webfilemanager
     environment:
-      WEBFM_ADMIN_PASSWORD: "<你的强密码>"   # 必改；留空则每次启动随机生成
-      WEBFM_GUEST_PASSWORD: ""              # 留空 = 关闭访客登录
+      WEBFM_ADMIN_PASSWORD: "Aa123456."   # 必改；留空则每次启动随机生成
+      WEBFM_GUEST_PASSWORD: "Bb123456."              # 留空 = 关闭访客登录
       TZ: "Asia/Shanghai"
     command: ["-d", "/data", "-u", "/database", "-l", "/logs", "-p", "65516", "-b", "/blogdata"]
     ports:
-      - "65516:65516"
+      - "65500:65516"
     volumes:
-      - ./data:/data
-      - ./database:/database
-      - ./logs:/logs
-      - ./blogdata:/blogdata
+      - ./data:/data                #  上传文件目录，如使用已有文件目录，修改./data路径即可
+      - ./database:/database        #  数据库目录
+      - ./logs:/logs                #  日志目录
+      - ./blogdata:/blogdata        #  博客数据目录
       - /usr/share/zoneinfo:/usr/share/zoneinfo:ro
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:65516/"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
-      start_period: 10s
 ```
 
 启动：`docker compose up -d`；查看日志：`docker logs -f webfilemanager`。
@@ -202,4 +200,4 @@ nohup ./webfilemanager-linux-amd64-v8.1.1 -d ./data -u ./database -l ./logs -b .
 
 ## 七、版本说明
 
-当前发布版本 **v8.1.1**（文件管理器 + 博客）。上一个源码版本为 v8.0.6（utf8compat）。使用问题可在本仓库提 Issue。
+当前发布版本 **v8.1.1**（文件管理器 + 博客）。使用问题可在本仓库提 Issue。
