@@ -36,7 +36,7 @@
 docker pull ghcr.io/chinanewsky/webfilemanager:linux-amd64-v8.1.1
 ```
 
-镜像仅提供 **linux-amd64** 版本；其他架构请使用上表的二进制自行打包。GHCR 仓库若为私有，需先 `docker login ghcr.io -u <你的GitHub用户名>` 并使用具备 `read:packages` 权限的 PAT。
+镜像仅提供 **linux-amd64** 版本；其他架构请使用上表的二进制自行打包。
 
 ---
 
