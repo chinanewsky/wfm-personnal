@@ -1,0 +1,18 @@
+services:
+  webfilemanager:
+    image: ghcr.io/chinanewsky/webfilemanager:linux-amd64-v8.1.1
+    container_name: webfilemanager
+    environment:
+      WEBFM_ADMIN_PASSWORD: "Aa123456."   # 必改；留空则每次启动随机生成
+      WEBFM_GUEST_PASSWORD: "Bb123456."              # 留空 = 关闭访客登录
+      TZ: "Asia/Shanghai"
+    command: ["-d", "/data", "-u", "/database", "-l", "/logs", "-p", "65516", "-b", "/blogdata"]
+    ports:
+      - "65500:65516"
+    volumes:
+      - ./data:/data                      #  上传文件目录，如使用已有文件目录，修改./data路径即可
+      - ./database:/database        #  数据库目录
+      - ./logs:/logs                       #  日志目录
+      - ./blogdata:/blogdata        #  博客数据目录
+      - /usr/share/zoneinfo:/usr/share/zoneinfo:ro
+
