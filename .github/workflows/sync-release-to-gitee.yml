@@ -1,0 +1,82 @@
+name: Sync Release to Gitee
+
+on:
+  release:
+    types: [published, edited, prereleased]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: '只同步指定 tag（留空则同步全部）'
+        required: false
+        default: ''
+      include_prerelease:
+        description: '是否同步预发布版本'
+        type: boolean
+        required: false
+        default: false
+  # 定时兜底：补同步漏掉的 Release / 后续补传的附件（UTC 时间）
+  schedule:
+    - cron: '17 2 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-release-to-gitee
+  cancel-in-progress: false
+
+env:
+  GITEE_OWNER: ${{ vars.GITEE_OWNER || 'airsupport' }}
+  GITEE_REPO: ${{ vars.GITEE_REPO || 'wfm-personnal' }}
+  GITEE_USER: ${{ vars.GITEE_USER || 'airsupport' }}
+  GITEE_BRANCH: ${{ vars.GITEE_BRANCH || 'main' }}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - name: Push code and tags to Gitee
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+        run: |
+          set -euo pipefail
+          AUTH="$(printf '%s:%s' "$GITEE_USER" "$GITEE_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          REMOTE="https://gitee.com/${GITEE_OWNER}/${GITEE_REPO}.git"
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" push "$REMOTE" "HEAD:refs/heads/${GITEE_BRANCH}"
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" push "$REMOTE" --tags
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Sync releases
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_TAG: ${{ inputs.tag || '' }}
+          INPUT_PRERELEASE: ${{ inputs.include_prerelease || false }}
+          VAR_PRERELEASE: ${{ vars.GITEE_SYNC_PRERELEASE || 'false' }}
+        run: |
+          set -euo pipefail
+          EXTRA=()
+          [ -n "${INPUT_TAG}" ] && EXTRA+=(--tag "${INPUT_TAG}")
+          if [ "${INPUT_PRERELEASE}" = "true" ] || [ "${VAR_PRERELEASE}" = "true" ]; then
+            EXTRA+=(--include-prerelease)
+          fi
+          python sync_release.py \
+            --github "${GITHUB_REPOSITORY}" \
+            --gitee "${GITEE_OWNER}/${GITEE_REPO}" \
+            --token "${GITEE_TOKEN}" \
+            --github-token "${GH_TOKEN}" \
+            --default-branch "${GITEE_BRANCH}" \
+            --update-existing \
+            --atomic \
+            --append-source \
+            --split-large-mb 95 \
+            "${EXTRA[@]}"
