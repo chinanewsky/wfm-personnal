@@ -1,6 +1,6 @@
 services:
   webfilemanager:
-    image: ghcr.io/chinanewsky/webfilemanager:linux-amd64-v8.1.1
+    image: ghcr.io/chinanewsky/webfilemanager:latest
     container_name: webfilemanager
     environment:
       WEBFM_ADMIN_PASSWORD: "Aa123456."   # 必改；留空则每次启动随机生成
