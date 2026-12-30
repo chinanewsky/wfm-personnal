@@ -1,4 +1,4 @@
-# wfm-personnal · Web 云文件管理器 v8.1.1 个人版
+# wfm-personnal · Web 云文件管理器 v8.1.2 个人版
 
 一个基于 Go 的单文件 Web 应用：**文件管理器 + 博客知识库**二合一。无外部依赖，下载对应平台的二进制即可运行，也提供 Docker 镜像。
 
@@ -20,20 +20,20 @@
 
 | 文件名 | 适用平台 | 说明 |
 | --- | --- | --- |
-| `webfilemanager-windows-amd64-v8.1.1.exe` | Windows x64 | 命令行版，终端运行 |
-| `webfilemanager-windows-gui-amd64-v8.1.1.exe` | Windows x64 | 图形界面版，双击运行 |
-| `webfilemanager-linux-amd64-v8.1.1` | Linux x86_64 | 通用服务器 |
-| `webfilemanager-linux-arm64-v8.1.1` | Linux ARM64 | 树莓派 4/5、ARM 云服务器 |
-| `webfilemanager-linux-armhf-v8.1.1` | Linux ARM 32 位（硬浮点） | 旧款 ARM 设备 |
-| `webfilemanager-darwin-amd64-v8.1.1` | macOS Intel | Intel 芯片 Mac |
-| `webfilemanager-darwin-arm64-v8.1.1` | macOS Apple Silicon | M 系列芯片 Mac |
+| `webfilemanager-windows-amd64-v8.1.2.exe` | Windows x64 | 命令行版，终端运行 |
+| `webfilemanager-windows-gui-amd64-v8.1.2.exe` | Windows x64 | 图形界面版，双击运行 |
+| `webfilemanager-linux-amd64-v8.1.2` | Linux x86_64 | 通用服务器 |
+| `webfilemanager-linux-arm64-v8.1.2` | Linux ARM64 | 树莓派 4/5、ARM 云服务器 |
+| `webfilemanager-linux-armhf-v8.1.2` | Linux ARM 32 位（硬浮点） | 旧款 ARM 设备 |
+| `webfilemanager-darwin-amd64-v8.1.2` | macOS Intel | Intel 芯片 Mac |
+| `webfilemanager-darwin-arm64-v8.1.2` | macOS Apple Silicon | M 系列芯片 Mac |
 
-> Linux / macOS 下载后需先赋权：`chmod +x webfilemanager-xxx-v8.1.1`
+> Linux / macOS 下载后需先赋权：`chmod +x webfilemanager-xxx-v8.1.2`
 
 ### 1.2 Docker 镜像
 
 ```bash
-docker pull ghcr.io/chinanewsky/webfilemanager:linux-amd64-v8.1.1
+docker pull ghcr.io/chinanewsky/webfilemanager:latest
 ```
 
 镜像仅提供 **linux-amd64** 版本；其他架构请使用上表的二进制自行打包。
@@ -62,7 +62,7 @@ docker run -d \
   -v $(pwd)/database:/database \
   -v $(pwd)/logs:/logs \
   -v $(pwd)/blogdata:/blogdata \
-  ghcr.io/chinanewsky/webfilemanager:linux-amd64-v8.1.1 \
+  ghcr.io/chinanewsky/webfilemanager:latest \
   -d /data -u /database -l /logs -p 65516 -b /blogdata
 ```
 
@@ -73,7 +73,7 @@ docker run -d \
 ```yaml
 services:
   webfilemanager:
-    image: ghcr.io/chinanewsky/webfilemanager:linux-amd64-v8.1.1
+    image: ghcr.io/chinanewsky/webfilemanager:latest
     container_name: webfilemanager
     environment:
       WEBFM_ADMIN_PASSWORD: "Aa123456."   # 必改；留空则每次启动随机生成
@@ -99,10 +99,10 @@ services:
 **Linux / macOS：**
 
 ```bash
-chmod +x webfilemanager-linux-amd64-v8.1.1
+chmod +x webfilemanager-linux-amd64-v8.1.2
 mkdir -p data database logs blogdata
 
-./webfilemanager-linux-amd64-v8.1.1 \
+./webfilemanager-linux-amd64-v8.1.2 \
   -d ./data \
   -u ./database \
   -l ./logs \
@@ -115,15 +115,15 @@ mkdir -p data database logs blogdata
 **Windows（命令行版）：**
 
 ```powershell
-.\webfilemanager-windows-amd64-v8.1.1.exe -d .\data -u .\database -l .\logs -b .\blogdata -p 65516 -w "<你的强密码>"
+.\webfilemanager-windows-amd64-v8.1.2.exe -d .\data -u .\database -l .\logs -b .\blogdata -p 65516 -w "<你的强密码>"
 ```
 
-加 `-o` 可在启动后自动打开浏览器；GUI 版直接双击 `webfilemanager-windows-gui-amd64-v8.1.1.exe` 即可。
+加 `-o` 可在启动后自动打开浏览器；GUI 版直接双击 `webfilemanager-windows-gui-amd64-v8.1.2.exe` 即可。
 
 后台运行（Linux）：
 
 ```bash
-nohup ./webfilemanager-linux-amd64-v8.1.1 -d ./data -u ./database -l ./logs -b ./blogdata -p 65516 -w '<你的强密码>' > /dev/null 2>&1 &
+nohup ./webfilemanager-linux-amd64-v8.1.2 -d ./data -u ./database -l ./logs -b ./blogdata -p 65516 -w '<你的强密码>' > /dev/null 2>&1 &
 ```
 
 ---
@@ -200,4 +200,4 @@ nohup ./webfilemanager-linux-amd64-v8.1.1 -d ./data -u ./database -l ./logs -b .
 
 ## 七、版本说明
 
-当前发布版本 **v8.1.1**（文件管理器 + 博客）。使用问题可在本仓库提 Issue。
+当前发布版本 **v8.1.2**（文件管理器 + 博客）。使用问题可在本仓库提 Issue。
